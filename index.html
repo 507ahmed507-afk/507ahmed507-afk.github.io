@@ -61,7 +61,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed var(--ph);outline-offset
 .win>header *{text-shadow:none!important}
 .win>header span{flex:1;min-width:0;font:700 19px Handjet,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win>header button{width:30px;height:26px;border:2px solid #0d0904;background:transparent;color:#0d0904;font:700 16px Handjet,monospace;cursor:pointer}
-.wb{flex:1;min-height:0;overflow:auto;padding:20px 22px;font-size:15px;line-height:1.8}
+.wb{flex:1;min-height:0;overflow:auto;padding:20px 22px;font-size:15px;line-height:1.8;scrollbar-width:thin;scrollbar-color:var(--ph) #0d0904}
+.wb::-webkit-scrollbar{width:10px}.wb::-webkit-scrollbar-track{background:#0d0904}.wb::-webkit-scrollbar-thumb{background:var(--ph);border:2px solid #0d0904}
 .wb img,.wb video{text-shadow:none}
 .tag{margin:0;font:600 17px Handjet,monospace;opacity:.85}
 .h2{margin:2px 0 10px;font:800 38px/1.15 Handjet,monospace}
@@ -382,7 +383,7 @@ function content(id, t){
 function placeWin(w){
   var el = w.el, s = SIZES[w.id];
   if (w.max) { el.style.left = '0px'; el.style.top = '34px'; el.style.width = '100%'; el.style.height = 'calc(100% - 80px)'; }
-  else { el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; el.style.width = 'min(' + s[0] + 'px, 94%)'; el.style.height = 'min(' + s[1] + 'px, calc(100% - 100px))'; }
+  else { var ih = inner.clientHeight, iw = inner.clientWidth; w.y = Math.max(40, Math.min(w.y, ih - 200)); var hh = Math.min(s[1], ih - w.y - 54), ww = Math.min(s[0], iw * 0.94); w.x = Math.max(0, Math.min(w.x, iw - ww)); el.style.left = w.x + 'px'; el.style.top = w.y + 'px'; el.style.width = ww + 'px'; el.style.height = hh + 'px'; }
   el.style.zIndex = w.z;
 }
 function buildWin(w){
